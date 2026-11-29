@@ -1,0 +1,22 @@
+{
+  "kind": "collectionType",
+  "collectionName": "quiz_results",
+  "info": {
+    "singularName": "quiz-result",
+    "pluralName": "quiz-results",
+    "displayName": "Quiz Result",
+    "description": "Each finished quiz, saved so customers can see their history in My account."
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "email": { "type": "email", "required": true },
+    "userId": { "type": "integer", "description": "The customer's account, when they were signed in." },
+    "firstName": { "type": "string" },
+    "quizSlug": { "type": "string", "required": true },
+    "quizTitle": { "type": "string", "description": "The quiz as it was named in English when it was taken." },
+    "language": { "type": "enumeration", "enum": ["en", "fr"], "default": "en" },
+    "winners": { "type": "json", "description": "Positions of the winning result(s) in the quiz." },
+    "outcomeNames": { "type": "json", "description": "English names of the results, in order." },
+    "balance": { "type": "json", "description": "Percentage for each result, in the same order." }
+  }
+}

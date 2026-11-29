@@ -1,4 +1,8 @@
 const USERS = 'plugin::users-permissions.user';
+const RESULT = 'api::quiz-result.quiz-result';
+
+/** The customer's saved quiz results: the ones taken while signed in, and any taken earlier with the same email. */
+const quizWhere = (user: any) => ({ $or: [{ userId: user.id }, { email: String(user.email ?? '').toLowerCase() }] });
 
 const clip = (v: unknown, max: number) =>
   typeof v === 'string' ? v.trim().slice(0, max) : undefined;
@@ -35,6 +39,12 @@ export default {
         confirmed: row.confirmed,
         createdAt: row.createdAt,
       },
+      quizResults: (await strapi.db.query(RESULT).findMany({ where: quizWhere(row), orderBy: { createdAt: 'desc' } })).map((r: any) => ({
+        quiz: r.quizTitle || r.quizSlug,
+        takenAt: r.createdAt,
+        results: r.winners?.map((i: number) => r.outcomeNames?.[i]).filter(Boolean) ?? [],
+        balance: r.balance ?? [],
+      })),
     };
   },
 
@@ -43,6 +53,8 @@ export default {
     const user = ctx.state.user;
     if (!user) return ctx.unauthorized();
 
+    // Their saved quiz results go with the account
+    await strapi.db.query(RESULT).deleteMany({ where: quizWhere(user) });
     await strapi.plugin('users-permissions').service('user').remove({ id: user.id });
     ctx.body = { ok: true };
   },
