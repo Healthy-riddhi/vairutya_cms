@@ -9,6 +9,7 @@ import { seedFrenchArticles } from './bootstrap/articles';
 import { seedConsultationAvailability } from './bootstrap/consultation-availability-seed';
 import { seedConsultationPackages } from './bootstrap/consultation-packages-seed';
 import { seedMoreQuizzes } from './bootstrap/quiz-seed-2';
+import { seedBodyTypeQuiz } from './bootstrap/body-type-quiz';
 import { seedHairQuizQuestions } from './bootstrap/hair-quiz-questions';
 import { seedAntiAcidityProduct } from './bootstrap/anti-acidity-product';
 import { seedMeditationMat } from './bootstrap/meditation-mat-product';
@@ -86,6 +87,7 @@ export default {
     await seedConsultationAvailability(strapi);
     await seedConsultationPackages(strapi);
     await seedMoreQuizzes(strapi);
+    await seedBodyTypeQuiz(strapi);
     await seedHairQuizQuestions(strapi);
     await seedAntiAcidityProduct(strapi);
     await seedMeditationMat(strapi);

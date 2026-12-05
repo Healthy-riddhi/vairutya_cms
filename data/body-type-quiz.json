@@ -1,0 +1,513 @@
+{
+ "slug": "ayurvedic-body-type",
+ "icon": "sparkles",
+ "en": {
+  "title": "Know Your Ayurvedic Body Type",
+  "description": "Twelve quick questions to discover your dominant dosha — Vata, Pitta, Kapha or a blend — and what it means for your body, energy and daily rhythm.",
+  "instructions": "Choose the answer that describes you most of the time, not just how you feel today.",
+  "resultTitle": "Your Body Type",
+  "profileTitle": "Your Body Type Profile",
+  "balanceTitle": "Your Dosha Balance"
+ },
+ "fr": {
+  "title": "Connaissez votre type de constitution ayurvédique",
+  "description": "Douze questions pour découvrir votre dosha dominant — Vata, Pitta, Kapha ou un mélange — et ce que cela signifie pour votre corps, votre énergie et votre rythme quotidien.",
+  "instructions": "Choisissez la réponse qui vous décrit le plus souvent, et non seulement ce que vous ressentez aujourd’hui.",
+  "resultTitle": "Votre constitution",
+  "profileTitle": "Votre profil de constitution",
+  "balanceTitle": "Votre équilibre des doshas"
+ },
+ "questions": [
+  {
+   "en": {
+    "prompt": "Your body frame and weight tendency",
+    "answers": [
+     "Light, slender, and find it hard to gain weight",
+     "Medium, muscular, and weight stays fairly stable",
+     "Solid, broad, and gain weight easily"
+    ]
+   },
+   "fr": {
+    "prompt": "Votre morphologie et tendance pondérale",
+    "answers": [
+     "Léger·e, mince, et vous avez du mal à prendre du poids",
+     "Moyenne, musclée, avec un poids assez stable",
+     "Solide, large, et vous prenez du poids facilement"
+    ]
+   }
+  },
+  {
+   "en": {
+    "prompt": "Your digestion and appetite",
+    "answers": [
+     "Varies daily — sometimes hungry, sometimes not",
+     "Strong and regular — you feel hungry at meal times",
+     "Slow and steady — meals feel heavy, appetite builds slowly"
+    ]
+   },
+   "fr": {
+    "prompt": "Votre digestion et votre appétit",
+    "answers": [
+     "Varient au quotidien — parfois faim, parfois non",
+     "Forts et réguliers — vous avez faim aux heures des repas",
+     "Lents et constants — les repas semblent lourds, l’appétit vient progressivement"
+    ]
+   }
+  },
+  {
+   "en": {
+    "prompt": "Your skin is typically",
+    "answers": [
+     "Dry or rough; may feel cool to the touch",
+     "Warm or oily; prone to redness or sensitivity",
+     "Soft, smooth, and often moist"
+    ]
+   },
+   "fr": {
+    "prompt": "Votre peau est généralement",
+    "answers": [
+     "Sèche ou rugueuse ; peut sembler froide au toucher",
+     "Chaude ou grasse ; sujette aux rougeurs ou à la sensibilité",
+     "Douce, lisse et souvent humide"
+    ]
+   }
+  },
+  {
+   "en": {
+    "prompt": "Your hair is typically",
+    "answers": [
+     "Dry, brittle, or frizzy",
+     "Fine or thinning, may gray early",
+     "Thick, heavy, and shiny"
+    ]
+   },
+   "fr": {
+    "prompt": "Vos cheveux sont généralement",
+    "answers": [
+     "Secs, cassants ou frisés",
+     "Fins ou clairsemés, peuvent grisonner tôt",
+     "Épais, lourds et brillants"
+    ]
+   }
+  },
+  {
+   "en": {
+    "prompt": "Your sleep pattern is",
+    "answers": [
+     "Light sleeper; wake easily or have trouble falling asleep",
+     "Fall asleep easily and sleep moderately",
+     "Deep, long sleep — love sleeping in"
+    ]
+   },
+   "fr": {
+    "prompt": "Votre sommeil est",
+    "answers": [
+     "Léger ; vous vous réveillez facilement ou avez du mal à vous endormir",
+     "Endormissement facile et sommeil modéré",
+     "Profond et long — vous adorez faire la grasse matinée"
+    ]
+   }
+  },
+  {
+   "en": {
+    "prompt": "Under stress, you tend to",
+    "answers": [
+     "Worry, overthink, or feel anxious",
+     "Become irritated, impatient, or sharp",
+     "Withdraw, shut down, or feel unmotivated"
+    ]
+   },
+   "fr": {
+    "prompt": "Sous stress, vous avez tendance à",
+    "answers": [
+     "Vous inquiéter, trop réfléchir ou vous sentir anxieux·se",
+     "Devenir irritable, impatient·e ou tendu·e",
+     "Vous replier, vous éteindre ou manquer de motivation"
+    ]
+   }
+  },
+  {
+   "en": {
+    "prompt": "Your energy levels are",
+    "answers": [
+     "High bursts of energy, followed by fatigue",
+     "Strong, consistent, and productive",
+     "Slow to start but steady and long-lasting"
+    ]
+   },
+   "fr": {
+    "prompt": "Votre niveau d’énergie est",
+    "answers": [
+     "En pics soudains, suivis de fatigue",
+     "Fort, constant et productif",
+     "Lent au démarrage, mais stable et durable"
+    ]
+   }
+  },
+  {
+   "en": {
+    "prompt": "Your mental focus and learning style",
+    "answers": [
+     "Quick to learn new things, but forget easily",
+     "Sharp focus; enjoy logic and goal setting",
+     "Slow and steady learner, with excellent memory"
+    ]
+   },
+   "fr": {
+    "prompt": "Votre concentration et façon d’apprendre",
+    "answers": [
+     "Vous apprenez vite, mais oubliez facilement",
+     "Concentration aiguisée ; vous aimez la logique et les objectifs",
+     "Apprentissage lent mais solide, avec une excellente mémoire"
+    ]
+   }
+  },
+  {
+   "en": {
+    "prompt": "Climate you feel best in",
+    "answers": [
+     "Warm and humid",
+     "Cool and dry",
+     "Dry and warm"
+    ]
+   },
+   "fr": {
+    "prompt": "Le climat dans lequel vous vous sentez le mieux",
+    "answers": [
+     "Chaud et humide",
+     "Frais et sec",
+     "Sec et chaud"
+    ]
+   }
+  },
+  {
+   "en": {
+    "prompt": "Your personality tends to be",
+    "answers": [
+     "Creative, talkative, and flexible",
+     "Confident, driven, and direct",
+     "Calm, loyal, and nurturing"
+    ]
+   },
+   "fr": {
+    "prompt": "Votre personnalité est plutôt",
+    "answers": [
+     "Créatif·ve, bavard·e et adaptable",
+     "Confiant·e, motivé·e et direct·e",
+     "Calme, fidèle et bienveillant·e"
+    ]
+   }
+  },
+  {
+   "en": {
+    "prompt": "Your reaction to change",
+    "answers": [
+     "Thrive on newness; adapt quickly",
+     "Accept change, but prefer some control",
+     "Prefer routine and familiar environments"
+    ]
+   },
+   "fr": {
+    "prompt": "Votre réaction au changement",
+    "answers": [
+     "Vous vous épanouissez dans la nouveauté ; vous vous adaptez facilement",
+     "Vous acceptez le changement, mais aimez garder un certain contrôle",
+     "Vous préférez la routine et les environnements familiers"
+    ]
+   }
+  },
+  {
+   "en": {
+    "prompt": "Your natural pulse or rhythm (if you notice it)",
+    "answers": [
+     "Fast and irregular",
+     "Strong and steady",
+     "Slow and steady"
+    ]
+   },
+   "fr": {
+    "prompt": "Votre pouls ou rythme naturel (si vous le remarquez)",
+    "answers": [
+     "Rapide et irrégulier",
+     "Fort et régulier",
+     "Lent et régulier"
+    ]
+   }
+  }
+ ],
+ "results": [
+  {
+   "matches": "Vata",
+   "en": {
+    "headline": "Vata Body Type (Air + Ether)",
+    "description": "Creative, quick-thinking and adaptable — you thrive on newness, but can feel scattered or anxious when out of balance.",
+    "sections": [
+     {
+      "heading": "Your Natural Tendencies",
+      "body": "Frame: light and slender; weight is hard to gain\nDigestion: appetite varies from day to day\nSkin & hair: dry or rough skin, dry or frizzy hair\nSleep: light and easily disturbed\nEnergy: high bursts followed by fatigue\nMind: quick to learn, forgets easily; creative, talkative, thrives on change"
+     },
+     {
+      "heading": "When Out of Balance",
+      "body": "Dryness, restless sleep, irregular digestion, anxiety, feeling scattered"
+     },
+     {
+      "heading": "Ayurvedic Hacks for Balance",
+      "body": "Food: Warm, moist, grounding meals (soups, stews); avoid raw and cold foods\nRoutine: Keep consistent sleep, meal, and self-care times\nExercise: Gentle, steady movement (Hatha yoga, tai chi, walking)\nStress relief: Oil massages (abhyanga), warm baths, soft music, slow breathing"
+     }
+    ]
+   },
+   "fr": {
+    "headline": "Constitution à dominance Vata (Air + Éther)",
+    "description": "Créatif·ve, vif·ve d’esprit et adaptable — vous vous épanouissez dans la nouveauté, mais pouvez vous sentir dispersé·e ou anxieux·se en cas de déséquilibre.",
+    "sections": [
+     {
+      "heading": "Vos tendances naturelles",
+      "body": "Morphologie: légère et mince ; difficulté à prendre du poids\nDigestion: appétit variable d’un jour à l’autre\nPeau et cheveux: peau sèche ou rugueuse, cheveux secs ou frisés\nSommeil: léger et facilement perturbé\nÉnergie: pics soudains suivis de fatigue\nMental: apprend vite mais oublie facilement ; créatif·ve, bavard·e, épanoui·e dans le changement"
+     },
+     {
+      "heading": "En cas de déséquilibre",
+      "body": "Sécheresse, sommeil agité, digestion irrégulière, anxiété, sensation de dispersion"
+     },
+     {
+      "heading": "Astuces Ayurvédiques pour l’Équilibre",
+      "body": "Alimentation: Plats chauds, humides et nourrissants (soupes, ragoûts) ; éviter les aliments crus ou froids\nRoutine: Heures régulières pour manger, dormir, se reposer\nExercice: Yoga doux, tai-chi, marche\nGestion du stress: Bain chaud, massage à l’huile, musique apaisante, respiration lente"
+     }
+    ]
+   }
+  },
+  {
+   "matches": "Pitta",
+   "en": {
+    "headline": "Pitta Body Type (Fire + Water)",
+    "description": "Confident, driven and direct — focused and goal-oriented, but you can run hot or sharp when out of balance.",
+    "sections": [
+     {
+      "heading": "Your Natural Tendencies",
+      "body": "Frame: medium and muscular; weight stays fairly stable\nDigestion: strong and regular; hungry at meal times\nSkin & hair: warm or oily skin prone to redness or sensitivity; fine or thinning hair that may gray early\nSleep: falls asleep easily, sleeps moderately\nEnergy: strong, consistent and productive\nMind: sharp focus, enjoys logic and goals; confident and direct"
+     },
+     {
+      "heading": "When Out of Balance",
+      "body": "Irritability, overheating, redness or sensitivity, impatience"
+     },
+     {
+      "heading": "Ayurvedic Hacks for Balance",
+      "body": "Food: Cooling, fresh, lightly cooked foods (cucumber, coconut, mint); avoid spicy, fried foods\nRoutine: Stay cool, avoid midday sun, include breaks\nExercise: Moderate movement (swimming, evening walks, yin yoga)\nStress relief: Cooling mists, meditation, time in nature, pranayama (shitali or chandra bhedana)"
+     }
+    ]
+   },
+   "fr": {
+    "headline": "Constitution à dominance Pitta (Feu + Eau)",
+    "description": "Confiant·e, motivé·e et direct·e — concentré·e et orienté·e vers vos objectifs, mais vous pouvez vous échauffer ou devenir tranchant·e en cas de déséquilibre.",
+    "sections": [
+     {
+      "heading": "Vos tendances naturelles",
+      "body": "Morphologie: moyenne et musclée ; poids assez stable\nDigestion: forte et régulière ; faim aux heures des repas\nPeau et cheveux: peau chaude ou grasse, sujette aux rougeurs ou à la sensibilité ; cheveux fins ou clairsemés, pouvant grisonner tôt\nSommeil: endormissement facile, sommeil modéré\nÉnergie: forte, constante et productive\nMental: concentration aiguisée, goût pour la logique et les objectifs ; confiant·e et direct·e"
+     },
+     {
+      "heading": "En cas de déséquilibre",
+      "body": "Irritabilité, surchauffe, rougeurs ou sensibilité, impatience"
+     },
+     {
+      "heading": "Astuces Ayurvédiques pour l’Équilibre",
+      "body": "Alimentation: Aliments frais et apaisants (concombre, noix de coco, menthe) ; éviter les plats épicés ou frits\nRoutine: Éviter le soleil intense, prendre des pauses\nExercice: Natation, promenade le soir, yoga doux\nGestion du stress: Brumes rafraîchissantes, méditation, nature, respiration fraîche (shitali)"
+     }
+    ]
+   }
+  },
+  {
+   "matches": "Kapha",
+   "en": {
+    "headline": "Kapha Body Type (Earth + Water)",
+    "description": "Calm, loyal and nurturing — steady and grounded, but you can feel heavy or unmotivated when out of balance.",
+    "sections": [
+     {
+      "heading": "Your Natural Tendencies",
+      "body": "Frame: solid and broad; gains weight easily\nDigestion: slow and steady; meals can feel heavy\nSkin & hair: soft, smooth, often moist skin; thick, heavy, shiny hair\nSleep: deep and long\nEnergy: slow to start, but steady and long-lasting\nMind: slow, steady learner with excellent memory; calm, loyal, prefers routine"
+     },
+     {
+      "heading": "When Out of Balance",
+      "body": "Sluggish digestion, heaviness, water retention, low motivation, feeling stuck"
+     },
+     {
+      "heading": "Ayurvedic Hacks for Balance",
+      "body": "Food: Light, dry, warm meals with spices (ginger, turmeric); reduce dairy and sugar\nRoutine: Rise early, avoid daytime naps, stay mentally and physically active\nExercise: Energizing cardio, power yoga, dance, hiking\nStress relief: Uplifting music, dry brushing, aromatherapy (eucalyptus, rosemary)"
+     }
+    ]
+   },
+   "fr": {
+    "headline": "Constitution à dominance Kapha (Terre + Eau)",
+    "description": "Calme, fidèle et bienveillant·e — stable et ancré·e, mais vous pouvez vous sentir lourd·e ou démotivé·e en cas de déséquilibre.",
+    "sections": [
+     {
+      "heading": "Vos tendances naturelles",
+      "body": "Morphologie: solide et large ; prise de poids facile\nDigestion: lente et constante ; repas parfois lourds\nPeau et cheveux: peau douce, lisse et souvent humide ; cheveux épais, lourds et brillants\nSommeil: profond et long\nÉnergie: lente au démarrage, mais stable et durable\nMental: apprentissage lent mais solide, excellente mémoire ; calme, fidèle, préfère la routine"
+     },
+     {
+      "heading": "En cas de déséquilibre",
+      "body": "Digestion lente, lourdeur, rétention d’eau, manque de motivation, sensation de blocage"
+     },
+     {
+      "heading": "Astuces Ayurvédiques pour l’Équilibre",
+      "body": "Alimentation: Légère, chaude, épicée (gingembre, curcuma) ; limiter les produits laitiers et sucrés\nRoutine: Se lever tôt, éviter les siestes, rester actif(ve)\nExercice: Sport dynamique, yoga actif, danse, randonnée\nGestion du stress: Musique stimulante, brossage à sec, huiles essentielles toniques (romarin)"
+     }
+    ]
+   }
+  },
+  {
+   "matches": "Vata+Pitta",
+   "en": {
+    "headline": "Vata-Pitta Body Type",
+    "description": "Creative and driven — energetic, expressive and focused, but easily stressed or overheated.",
+    "sections": [
+     {
+      "heading": "Your Natural Tendencies",
+      "body": "You share traits of both Vata and Pitta: quick, creative thinking with strong drive, energy that can come in bursts, and a body that reacts quickly to stress, heat and irregular routines."
+     },
+     {
+      "heading": "When Out of Balance",
+      "body": "Anxiety and irritability together, dryness with sensitivity, running on empty when overextended"
+     },
+     {
+      "heading": "Ayurvedic Hacks for Balance",
+      "body": "Food: Warm, slightly cooling meals (cooked veggies, sweet spices)\nRoutine: Balance movement with stillness; avoid extremes\nExercise: Mindful movement like slow yoga, swimming, Pilates\nStress relief: Meditation, moderate routine, gentle self-care rituals"
+     }
+    ]
+   },
+   "fr": {
+    "headline": "Constitution Vata-Pitta",
+    "description": "Créatif·ve et motivé·e — plein·e d’énergie, expressif·ve et concentré·e, mais sensible au stress et à la surchauffe.",
+    "sections": [
+     {
+      "heading": "Vos tendances naturelles",
+      "body": "Vous partagez des traits de Vata et de Pitta : une pensée vive et créative, une forte motivation, une énergie parfois en pics, et un corps qui réagit vite au stress, à la chaleur et aux routines irrégulières."
+     },
+     {
+      "heading": "En cas de déséquilibre",
+      "body": "Anxiété et irritabilité à la fois, sécheresse et sensibilité, épuisement quand vous en faites trop"
+     },
+     {
+      "heading": "Astuces Ayurvédiques pour l’Équilibre",
+      "body": "Alimentation: Plats chauds mais apaisants (légumes cuits, épices douces)\nRoutine: Éviter les extrêmes ; alterner mouvement et repos\nExercice: Yoga lent, natation, Pilates\nGestion du stress: Méditation, soins doux, stabilité dans les routines"
+     }
+    ]
+   }
+  },
+  {
+   "matches": "Vata+Kapha",
+   "en": {
+    "headline": "Vata-Kapha Body Type",
+    "description": "Gentle and grounded with a dreamy side — adaptable yet steady, but you can swing between restless and heavy.",
+    "sections": [
+     {
+      "heading": "Your Natural Tendencies",
+      "body": "You share traits of both Vata and Kapha: a creative, reflective mind alongside a steady, nurturing nature, with energy that can swing between light and slow."
+     },
+     {
+      "heading": "When Out of Balance",
+      "body": "Feeling both restless and heavy, irregular yet sluggish digestion, low energy mixed with worry"
+     },
+     {
+      "heading": "Ayurvedic Hacks for Balance",
+      "body": "Food: Warm, spicy, light yet nourishing meals\nRoutine: Energizing morning routine, avoid stagnation\nExercise: Brisk walking, dance, vinyasa yoga\nStress relief: Self-massage with warming oils (mustard or sesame), upbeat music"
+     }
+    ]
+   },
+   "fr": {
+    "headline": "Constitution Vata-Kapha",
+    "description": "Douce et ancrée avec un côté rêveur — adaptable mais stable, avec des moments qui oscillent entre agitation et lourdeur.",
+    "sections": [
+     {
+      "heading": "Vos tendances naturelles",
+      "body": "Vous partagez des traits de Vata et de Kapha : un esprit créatif et réfléchi associé à une nature stable et bienveillante, avec une énergie qui oscille entre légèreté et lenteur."
+     },
+     {
+      "heading": "En cas de déséquilibre",
+      "body": "Sensation d’être à la fois agité·e et lourd·e, digestion irrégulière mais lente, énergie basse mêlée d’inquiétude"
+     },
+     {
+      "heading": "Astuces Ayurvédiques pour l’Équilibre",
+      "body": "Alimentation: Plats chauds, légers mais nutritifs, épices douces\nRoutine: Matins dynamiques, éviter l’inactivité\nExercice: Marche rapide, yoga vinyasa, danse\nGestion du stress: Auto-massage avec huiles chaudes (sésame, moutarde), musique motivante"
+     }
+    ]
+   }
+  },
+  {
+   "matches": "Pitta+Kapha",
+   "en": {
+    "headline": "Pitta-Kapha Body Type",
+    "description": "Strong-willed and steady — determined, warm and dependable, but prone to holding on to heat and heaviness.",
+    "sections": [
+     {
+      "heading": "Your Natural Tendencies",
+      "body": "You share traits of both Pitta and Kapha: a strong, solid build and steady stamina, with focus and determination balanced by calm loyalty."
+     },
+     {
+      "heading": "When Out of Balance",
+      "body": "Heat together with heaviness, stubbornness, sluggish digestion with irritability, holding on to weight"
+     },
+     {
+      "heading": "Ayurvedic Hacks for Balance",
+      "body": "Food: Light, cooling, dry foods; reduce dairy, fried, and oily meals\nRoutine: Prioritize lightness — in food, activity, and mindset\nExercise: Cardiovascular with cooling finish (e.g., walk after run)\nStress relief: Cooling oils (coconut), pranayama, evening self-care"
+     }
+    ]
+   },
+   "fr": {
+    "headline": "Constitution Pitta-Kapha",
+    "description": "Volontaire et stable — déterminé·e, chaleureux·se et fiable, mais enclin·e à retenir chaleur et lourdeur.",
+    "sections": [
+     {
+      "heading": "Vos tendances naturelles",
+      "body": "Vous partagez des traits de Pitta et de Kapha : une constitution solide et une endurance stable, avec une concentration et une détermination équilibrées par une fidélité tranquille."
+     },
+     {
+      "heading": "En cas de déséquilibre",
+      "body": "Chaleur et lourdeur à la fois, entêtement, digestion lente avec irritabilité, tendance à retenir le poids"
+     },
+     {
+      "heading": "Astuces Ayurvédiques pour l’Équilibre",
+      "body": "Alimentation: Plats frais, légers, non gras ; limiter le lait et les fritures\nRoutine: Favoriser la légèreté sous toutes ses formes\nExercice: Activités cardio modérées suivies de refroidissement (marche)\nGestion du stress: Huiles rafraîchissantes (coco), respiration, soins du soir"
+     }
+    ]
+   }
+  },
+  {
+   "matches": "all",
+   "en": {
+    "headline": "Tridoshic Body Type (Balanced)",
+    "description": "Well-balanced and adaptable — your constitution draws on all three doshas and responds well to seasonal and lifestyle tuning.",
+    "sections": [
+     {
+      "heading": "Your Natural Tendencies",
+      "body": "Your answers were spread evenly across Vata, Pitta and Kapha, so no single dosha leads. You adapt well, but can drift towards dryness, heat or heaviness depending on season, diet and stress."
+     },
+     {
+      "heading": "When Out of Balance",
+      "body": "May become dry, overheated or heavy depending on weather, food or stress"
+     },
+     {
+      "heading": "Ayurvedic Hacks for maintaining Balance",
+      "body": "Food: Eat warm, seasonal, balanced meals — avoid extremes (too spicy, oily, dry, or cold)\nRoutine: Stick to regular sleep and meal times; adapt with seasons\nSelf-care: Choose gentle, balancing rituals (rose, aloe, sandalwood)\nStress relief: Mix grounding and energizing rituals — yoga, nature, breathwork"
+     }
+    ]
+   },
+   "fr": {
+    "headline": "Constitution tridoshique (équilibrée)",
+    "description": "Bien équilibrée et adaptable — votre constitution puise dans les trois doshas et répond bien aux ajustements saisonniers et de mode de vie.",
+    "sections": [
+     {
+      "heading": "Vos tendances naturelles",
+      "body": "Vos réponses se répartissent de façon égale entre Vata, Pitta et Kapha : aucun dosha ne domine. Vous vous adaptez bien, mais pouvez glisser vers la sécheresse, la chaleur ou la lourdeur selon la saison, l’alimentation et le stress."
+     },
+     {
+      "heading": "En cas de déséquilibre",
+      "body": "Peut devenir sec·sèche, surchauffé·e ou lourd·e selon la météo, l’alimentation ou le stress"
+     },
+     {
+      "heading": "Astuces ayurvédiques pour maintenir l’équilibre",
+      "body": "Alimentation: Consommez des repas chauds, saisonniers et équilibrés - évitez les extrêmes (trop épicés, gras, secs ou froids)\nRoutine: Respectez des horaires réguliers pour le sommeil et les repas ; adaptez-vous aux saisons\nSoins: Choisissez des rituels doux et équilibrants (rose, aloe vera, bois de santal)\nGestion du stress: Alternez rituels d’ancrage et d’activation - yoga, nature, respiration consciente"
+     }
+    ]
+   }
+  }
+ ]
+}
