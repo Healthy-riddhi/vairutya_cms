@@ -25,6 +25,15 @@ const PRODUCTS: Record<Lang, any[]> = {
   ],
 };
 
+const resultsOf = (q: any, l: Lang) =>
+  q.results.map((r: any) => ({
+    matches: r.matches,
+    headline: r[l].headline,
+    description: r[l].description,
+    sections: r[l].sections,
+    products: PRODUCTS[l],
+  }));
+
 const content = (q: any, l: Lang) => ({
   title: q[l].title,
   description: q[l].description,
@@ -37,13 +46,7 @@ const content = (q: any, l: Lang) => ({
     answers: x[l].answers.map((text: string, i: number) => ({ text, outcomeName: NAMES[i] })),
   })),
   outcomes: OUTCOMES,
-  results: q.results.map((r: any) => ({
-    matches: r.matches,
-    headline: r[l].headline,
-    description: r[l].description,
-    sections: r[l].sections,
-    products: PRODUCTS[l],
-  })),
+  results: resultsOf(q, l),
 });
 
 /**
@@ -52,6 +55,11 @@ const content = (q: any, l: Lang) => ({
  * Content Manager → Quiz to put the quiz live. The French version is already published and appears with it.
  */
 export async function seedBodyTypeQuiz(strapi: Core.Strapi) {
+  await createBodyTypeQuiz(strapi);
+  await replaceDraftResults(strapi);
+}
+
+async function createBodyTypeQuiz(strapi: Core.Strapi) {
   try {
     const store = strapi.store({ type: 'plugin', name: 'vairutya', key: 'quiz-body-type-seeded' });
     if (await store.get()) return;
@@ -82,5 +90,44 @@ export async function seedBodyTypeQuiz(strapi: Core.Strapi) {
     }
   } catch (err) {
     strapi.log.error(`[quiz] could not create the body type quiz: ${(err as Error).message}`);
+  }
+}
+
+/**
+ * The first version of this quiz was created with result texts drafted before your own document arrived.
+ * This swaps them for your texts, once, and only where the results are still the untouched draft.
+ */
+async function replaceDraftResults(strapi: Core.Strapi) {
+  try {
+    const store = strapi.store({ type: 'plugin', name: 'vairutya', key: 'quiz-body-type-results-v2' });
+    if (await store.get()) return;
+
+    const root = (strapi as any).dirs?.app?.root ?? process.cwd();
+    const file = path.join(root, 'data', 'body-type-quiz.json');
+    if (!fs.existsSync(file)) return;
+    const q = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const docs = (strapi as any).documents(UID);
+
+    const entry = await docs.findFirst({ filters: { slug: q.slug }, locale: 'en', status: 'draft' });
+    if (!entry) return; // not created yet: try again at the next start
+
+    const DRAFT_HEADING: Record<Lang, string> = { en: 'Your Natural Tendencies', fr: 'Vos tendances naturelles' };
+    for (const l of ['en', 'fr'] as Lang[]) {
+      const current = await docs.findOne({
+        documentId: entry.documentId,
+        locale: l,
+        status: 'draft',
+        populate: { results: { populate: { sections: true } } },
+      });
+      if (current?.results?.[0]?.sections?.[0]?.heading !== DRAFT_HEADING[l]) continue; // changed by you, or already replaced
+
+      const wasPublished = Boolean(await docs.findOne({ documentId: entry.documentId, locale: l, status: 'published' }));
+      await docs.update({ documentId: entry.documentId, locale: l, data: { results: resultsOf(q, l) } });
+      if (wasPublished || l === 'fr') await docs.publish({ documentId: entry.documentId, locale: l });
+      strapi.log.info(`[quiz] replaced the draft result texts of the body type quiz (${l})${wasPublished ? ' and republished them' : ''}`);
+    }
+    await store.set({ value: true });
+  } catch (err) {
+    strapi.log.error(`[quiz] could not replace the body type quiz results: ${(err as Error).message}`);
   }
 }
