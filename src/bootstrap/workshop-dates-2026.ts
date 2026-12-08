@@ -109,4 +109,43 @@ export async function seedWorkshopDates2026(strapi: Core.Strapi) {
       strapi.log.error(`[workshop] could not add the dates to ${w.slug}: ${(err as Error).message}`);
     }
   }
+  await seedHairPasses2026(strapi);
+}
+
+// The same two passes the Skin workshop sells. No euro price is set: add priceEur to each pass in Strapi
+// (Workshop → Hair → Passes) to open booking on the French site.
+const PASSES = [
+  { label: 'Single seat', labelFr: 'Place individuelle', value: 'single', seats: 1, priceInr: 1499 },
+  { label: 'Duo pass', labelFr: 'Pass duo', value: 'duo', seats: 2, priceInr: 2499 },
+];
+
+/**
+ * Gives the Hair workshop the Single seat (₹1,499) and Duo pass (₹2,499) tickets, once, and only if it has no passes yet.
+ * Its own one-time step, so it runs whether or not the dates above were already added on an earlier start. A workshop that
+ * was published is published again; a draft stays a draft.
+ */
+export async function seedHairPasses2026(strapi: Core.Strapi) {
+  const slug = 'healthy-happy-hair';
+  try {
+    const store = strapi.store({ type: 'plugin', name: 'vairutya', key: `workshop-passes-2026-12-${slug}` });
+    if (await store.get()) return;
+    const docs = (strapi as any).documents(UID);
+
+    const en = await docs.findFirst({ filters: { slug }, locale: 'en', status: 'draft', populate: ['passes'] });
+    if (!en) {
+      strapi.log.warn(`[workshop] ${slug}: not found yet, so its passes were not added. They will be tried again at the next start.`);
+      return;
+    }
+    if (!en.passes?.length) {
+      await docs.update({ documentId: en.documentId, locale: 'en', data: { passes: PASSES } });
+      for (const locale of ['en', 'fr'] as Loc[]) {
+        const published = await docs.findFirst({ filters: { slug }, locale, status: 'published' }).catch(() => null);
+        if (published) await docs.publish({ documentId: en.documentId, locale });
+      }
+      strapi.log.info(`[workshop] ${slug}: added the Single seat (₹1,499) and Duo pass (₹2,499) passes.`);
+    }
+    await store.set({ value: true });
+  } catch (err) {
+    strapi.log.error(`[workshop] could not add the passes to ${slug}: ${(err as Error).message}`);
+  }
 }
