@@ -10,6 +10,7 @@
     "category": { "type": "string", "pluginOptions": { "i18n": { "localized": true } } },
     "description": { "type": "text", "pluginOptions": { "i18n": { "localized": true } } },
     "heroImage": { "type": "media", "multiple": false, "allowedTypes": ["images"], "pluginOptions": { "i18n": { "localized": false } } },
+    "gallery": { "type": "media", "multiple": true, "allowedTypes": ["images"], "description": "Optional. Photos shown under the About text. Add a description (alternative text) to each picture in the Media Library for accessibility.", "pluginOptions": { "i18n": { "localized": false } } },
     "schedule": { "type": "string", "pluginOptions": { "i18n": { "localized": true } } },
     "ctaLabel": { "type": "string", "pluginOptions": { "i18n": { "localized": true } } },
     "durationLabel": { "type": "string", "pluginOptions": { "i18n": { "localized": true } } },
