@@ -18,6 +18,7 @@ function view(r: any) {
     workshopTitle: r.workshopTitle,
     workshopSlug: r.workshopSlug,
     dateLabel: r.dateLabel,
+    venueLabel: r.venueLabel ?? null,
     slotLabel: r.slotLabel ?? null,
     passLabel: r.passLabel ?? null,
     seats: r.seats ?? 1,
@@ -75,16 +76,18 @@ export default {
     });
     if (!workshop) return ctx.notFound();
     const date = (workshop.dates ?? []).find((d: any) => d.value === dateValue);
-    if (!date) {
+    // A date marked Full stays listed but cannot be booked
+    if (!date || date.soldOut) {
       ctx.status = 409;
       ctx.body = { error: 'date_unavailable' };
       return;
     }
 
-    // Time slots: when the workshop offers them, one must be chosen
+    // Time: a date with its own time uses that. Otherwise, when the workshop offers time slots, one must be chosen.
     const slots: any[] = workshop.slots ?? [];
-    const slot = slots.length ? slots.find((s: any) => s.value === slotValue) : null;
-    if (slots.length && !slot) {
+    const ownTime = !!date.time;
+    const slot = !ownTime && slots.length ? slots.find((s: any) => s.value === slotValue) : null;
+    if (!ownTime && slots.length && !slot) {
       ctx.status = 409;
       ctx.body = { error: 'slot_unavailable' };
       return;
@@ -103,17 +106,22 @@ export default {
     }
     const paid = amountMinor > 0;
     const fr = language === 'fr';
-    // French customers see French wording: the date from the French entry (same code), the French slot label
-    let dateText: string = date.label;
+    // French customers see French wording: the date, time and place from the French entry (same code), the French slot label
+    let frDate: any = null;
     if (fr) {
       const frEntry: any = await (strapi as any).documents(WORKSHOP).findFirst({ filters: { slug }, locale: 'fr', status: 'published', populate: ['dates'] }).catch(() => null);
-      dateText = (frEntry?.dates ?? []).find((d: any) => d.value === dateValue)?.label || date.label;
+      frDate = (frEntry?.dates ?? []).find((d: any) => d.value === dateValue) ?? null;
     }
+    const pickText = (key: string): string => String((frDate?.[key] || date[key]) ?? '').trim();
+    const dateText: string = pickText('label');
     const slotText: string | null = slot ? (fr && slot.labelFr ? slot.labelFr : slot.label) : null;
-    const dateLabel = slotText ? `${dateText} · ${slotText}` : dateText;
+    const timeText: string | null = ownTime ? pickText('time') : slotText;
+    const venueText: string = [pickText('venue'), pickText('city')].filter(Boolean).join(', ');
+    // Everything that was promised in one line: it is what the emails, the confirmation page and My account show
+    const dateLabel = [dateText, timeText, venueText].filter(Boolean).join(' · ');
     const passLabel = pass ? (fr && pass.labelFr ? pass.labelFr : pass.label) : null;
     const seats = pass ? Math.max(1, Number(pass.seats) || 1) : 1;
-    const choice = { ...(slot ? { slotLabel: slotText, slotValue: slot.value } : {}), ...(pass ? { passValue: pass.value, passLabel, seats } : {}) };
+    const choice = { ...(venueText ? { venueLabel: venueText } : {}), ...(slot ? { slotLabel: slotText, slotValue: slot.value } : {}), ...(pass ? { passValue: pass.value, passLabel, seats } : {}) };
 
     const answer = (r: any, duplicate: boolean) => ({
       reference: r.reference, token: r.token, workshopTitle: r.workshopTitle, dateLabel: r.dateLabel, duplicate,

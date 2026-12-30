@@ -1,9 +1,49 @@
 {
   "collectionName": "components_workshop_dates",
-  "info": { "displayName": "Date", "icon": "calendar" },
+  "info": {
+    "displayName": "Date",
+    "icon": "calendar"
+  },
   "options": {},
   "attributes": {
-    "label": { "type": "string", "required": true },
-    "value": { "type": "string", "required": true, "description": "Short code, e.g. may29" }
+    "label": {
+      "type": "string",
+      "required": true,
+      "description": "What people read, e.g. Sunday, 21 February 2027"
+    },
+    "value": {
+      "type": "string",
+      "required": true,
+      "description": "Short code, e.g. may29"
+    },
+    "time": {
+      "type": "string",
+      "description": "Optional. The time of this event, e.g. 4:00 PM – 6:00 PM. Empty: the workshop's Time slots are used instead."
+    },
+    "venue": {
+      "type": "string",
+      "description": "Optional. The place, e.g. Santé Spa Cuisine (SBR)"
+    },
+    "city": {
+      "type": "string",
+      "description": "Optional. e.g. Ahmedabad"
+    },
+    "address": {
+      "type": "text",
+      "description": "Optional. Full street address, shown once the date is chosen."
+    },
+    "mapUrl": {
+      "type": "string",
+      "description": "Optional. A Google Maps link. Shown as an Open in Maps button."
+    },
+    "note": {
+      "type": "text",
+      "description": "Optional. Anything special about this event, e.g. Bring a hair brush."
+    },
+    "soldOut": {
+      "type": "boolean",
+      "default": false,
+      "description": "Tick when this event is full. It stays listed, marked Full, and cannot be booked."
+    }
   }
 }
